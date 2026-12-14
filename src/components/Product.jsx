@@ -57,8 +57,8 @@ const Product = () => {
         </div>
         <div className="w-3/5 space-y-4">
           <Typography>{description}</Typography>
-          <Typography>MRP: {mrp}</Typography>
-          <Typography weight="semibold">Offer price: {offerPrice}</Typography>
+          <Typography>MRP: ${mrp}</Typography>
+          <Typography weight="semibold">Offer price: ${offerPrice}</Typography>
           <Typography className="text-green-600" weight="semibold">
             {discountPercentage}% off
           </Typography>

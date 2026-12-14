@@ -7,7 +7,7 @@ const transformResponseKeysToCamelCase = response => {
 
 const responseInterceptors = () => {
   axios.interceptors.response.use(response => {
-    transformResponseKeysToCamelCase(response.data);
+    transformResponseKeysToCamelCase(response);
 
     return response.data;
   });
