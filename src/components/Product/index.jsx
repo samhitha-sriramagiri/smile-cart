@@ -10,6 +10,7 @@ import {
 import useSelectedQuantity from "components/hooks/useSelectedQuantity";
 import { Button, Typography } from "neetoui";
 import { isNotNil, append } from "ramda";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import routes from "routes";
 
@@ -22,12 +23,15 @@ const Product = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
 
+  const { t } = useTranslation();
+
   const fetchProduct = async () => {
     try {
       const response = await productsApi.show(slug);
       setProduct(response);
-    } catch {
+    } catch (error) {
       setIsError(true);
+      console.log(t("error.genericError", { error }));
     } finally {
       setIsLoading(false);
     }
@@ -69,16 +73,18 @@ const Product = () => {
         </div>
         <div className="w-3/5 space-y-4">
           <Typography>{description}</Typography>
-          <Typography>MRP: ${mrp}</Typography>
-          <Typography weight="semibold">Offer price: ${offerPrice}</Typography>
+          <Typography>{t("mrp", { mrp })}</Typography>
+          <Typography weight="semibold">
+            {t("offerPrice", { offerPrice })}
+          </Typography>
           <Typography className="text-green-600" weight="semibold">
-            {discountPercentage}% off
+            {t("discountRate", { discountPercentage })}
           </Typography>
           <div className="flex space-x-10">
             <AddToCart {...{ availableQuantity, slug }} />
             <Button
               className="bg-neutral-800 hover:bg-neutral-950"
-              label="Buy now"
+              label={t("buyNow")}
               size="large"
               to={routes.checkout}
               onClick={() => setSelectedQuantity(selectedQuantity || 1)}
