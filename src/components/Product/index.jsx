@@ -1,8 +1,12 @@
 import { useState, useEffect } from "react";
 
 import productsApi from "apis/products";
-import { Header, PageNotFound, PageLoader } from "components/commons";
-import AddToCart from "components/commons/AddToCart";
+import {
+  Header,
+  PageNotFound,
+  PageLoader,
+  AddToCart,
+} from "components/commons";
 import { Typography } from "neetoui";
 import { isNotNil, append } from "ramda";
 import { useParams } from "react-router-dom";
@@ -32,7 +36,15 @@ const Product = () => {
 
   if (isError) return <PageNotFound />;
 
-  const { name, description, mrp, offerPrice, imageUrls, imageUrl } = product;
+  const {
+    name,
+    description,
+    mrp,
+    offerPrice,
+    imageUrl,
+    imageUrls,
+    availableQuantity,
+  } = product;
   const totalDiscounts = mrp - offerPrice;
   const discountPercentage = ((totalDiscounts / mrp) * 100).toFixed(1);
 
@@ -58,7 +70,7 @@ const Product = () => {
           <Typography className="text-green-600" weight="semibold">
             {discountPercentage}% off
           </Typography>
-          <AddToCart {...{ slug }} />
+          <AddToCart {...{ availableQuantity, slug }} />
         </div>
       </div>
     </>
