@@ -7,14 +7,17 @@ import {
   PageLoader,
   AddToCart,
 } from "components/commons";
-import { Typography } from "neetoui";
+import useSelectedQuantity from "components/hooks/useSelectedQuantity";
+import { Button, Typography } from "neetoui";
 import { isNotNil, append } from "ramda";
 import { useParams } from "react-router-dom";
+import routes from "routes";
 
 import Carousel from "./Carousel";
 
 const Product = () => {
   const { slug } = useParams();
+  const { selectedQuantity, setSelectedQuantity } = useSelectedQuantity(slug);
   const [product, setProduct] = useState({});
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
@@ -34,8 +37,6 @@ const Product = () => {
     fetchProduct();
   }, []);
 
-  if (isError) return <PageNotFound />;
-
   const {
     name,
     description,
@@ -45,10 +46,13 @@ const Product = () => {
     imageUrls,
     availableQuantity,
   } = product;
+
   const totalDiscounts = mrp - offerPrice;
   const discountPercentage = ((totalDiscounts / mrp) * 100).toFixed(1);
 
-  if (isLoading) <PageLoader />;
+  if (isLoading) return <PageLoader />;
+
+  if (isError) return <PageNotFound />;
 
   return (
     <>
@@ -70,7 +74,16 @@ const Product = () => {
           <Typography className="text-green-600" weight="semibold">
             {discountPercentage}% off
           </Typography>
-          <AddToCart {...{ availableQuantity, slug }} />
+          <div className="flex space-x-10">
+            <AddToCart {...{ availableQuantity, slug }} />
+            <Button
+              className="bg-neutral-800 hover:bg-neutral-950"
+              label="Buy now"
+              size="large"
+              to={routes.checkout}
+              onClick={() => setSelectedQuantity(selectedQuantity || 1)}
+            />
+          </div>
         </div>
       </div>
     </>

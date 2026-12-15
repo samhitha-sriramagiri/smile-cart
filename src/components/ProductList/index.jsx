@@ -31,7 +31,7 @@ const ProductList = () => {
     fetchProducts();
   }, [debouncedSearchKey]);
 
-  if (isLoading) <PageLoader />;
+  if (isLoading) return <PageLoader />;
 
   return (
     <div className="flex h-screen flex-col">
